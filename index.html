@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09131f">
+<title>牧德科技 3563｜2026.12.22 法說戰情室 · ChatGPT</title>
+<meta name="description" content="牧德交期八個月，營收何時跟上？逐月比較、試算 2027 年獲利，收聽台灣華語雙人對談。">
+<style>
+*{box-sizing:border-box;min-width:0}html,body{overflow-x:hidden;overflow-y:auto;min-height:100vh;margin:0}
+:root{--bg:#09131f;--box:#102032;--line:#2a3e52;--text:#eef6fd;--mid:#a9bed0;--sea:#55e2cd;--gold:#ffd078;color-scheme:dark}
+body{background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+.app-shell{display:flex;flex-direction:column;width:100%;max-width:1600px;min-height:100vh;margin:auto;padding:0 3.5%}
+button,a,input,select{font:inherit;accent-color:var(--sea)}button,a{cursor:pointer;color:inherit;text-decoration:none}button,select,input[type=search],.btn{border:1px solid #405368;border-radius:7px;background:#14273a;padding:8px 15px;font-size:14px;font-weight:600;line-height:1.65}
+button:hover,.btn:hover,select:hover{background:#1c364a;border-color:var(--sea)}a:hover{color:white;text-decoration:underline}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}.row,.between,.btn,.topbar,.tabs button,.jump{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.between,.topbar{justify-content:space-between}.topbar{padding:24px 0 21px}.topbar .row{gap:10px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,2.25vw,36px);line-height:1.35;letter-spacing:.02em}h1 span{font-weight:400;font-size:.76em;color:var(--mid);margin-left:13px;padding-left:13px;border-left:1px solid #425a6d}
+h2{font-size:21px;letter-spacing:.02em}h3{font-size:17px}small,.muted,footer,.eyebrow{color:var(--mid);font-size:14px}.eyebrow{font-size:12px;letter-spacing:.13em;font-weight:650}.mark{color:var(--sea);margin-right:6px}.sea,.textlink,.links a{color:var(--sea)}.gold{color:var(--gold)}
+.btn{gap:8px;justify-content:center}.btn svg,.tabs svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}.primary,.primary:hover{background:var(--sea);color:#08232a;border-color:var(--sea)}.primary:hover{background:#95f6e6}
+.kpis,.tabs,.panel,.pair,.modelgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.kpis{padding:18px 0;background:var(--box);border:1px solid var(--line);border-radius:12px}
+.kpis>div{padding:0 1.65vw;border-right:1px solid var(--line)}.kpis>div:last-child{border:0}
+.kpis strong,.big{font-size:clamp(24px,2.25vw,36px);font-weight:650;display:block;line-height:1.4}.kpis em,.big em{font-size:14px;margin-left:5px;font-style:normal;font-weight:500}.kpis small{font-size:14px;display:block}.kpis .note{font-size:13px}
+.tabs{grid-template-columns:repeat(4,minmax(0,1fr));margin:17px 0 20px;border-bottom:1px solid var(--line);gap:8px}.tabs button{border:0;border-radius:0;justify-content:center;font-size:16px;color:var(--mid);background:none;border-bottom:3px solid transparent;padding:11px 0;gap:9px}.tabs button:hover,.tabs [aria-selected=true]{border-color:var(--sea);color:var(--sea);background:linear-gradient(transparent,#11343477)}
+.panel,.pair{grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);gap:18px;align-items:start}.card{border:1px solid var(--line);border-radius:12px;background:var(--box);padding:22px 25px}.panel>.card{height:100%}.full{grid-column:1/-1}
+#overview{align-items:stretch}.legend{display:flex;gap:15px;align-items:center;font-size:13px;color:var(--mid)}i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:7px;background:var(--sea)}i.old{background:#607b96}
+#chart{display:block;width:100%;height:clamp(220px,30vh,340px);margin:8px 0 5px}#chart g{cursor:pointer}#chart g:focus{outline:none}#chart g:hover .area,#chart g:focus .area{fill:#214461}
+#read{border-top:1px solid var(--line);padding-top:14px;margin-top:5px;font-size:15px;display:flex;gap:8px 18px;flex-wrap:wrap;align-items:center}
+#read b{font-size:18px}.summary{display:flex;flex-direction:column}.summary p,.story p,.list p{font-size:15px;color:#c4d4e2;line-height:1.75;margin-top:6px}
+.summary article{padding:15px 0;border-bottom:1px solid var(--line)}.summary article:last-of-type{border:0;margin-bottom:auto}.jump{justify-content:space-between;margin-top:7px;color:var(--sea);background:#102e37;border-color:#225357;font-size:15px}.jump span{font-size:20px}
+.ticker{display:flex;flex-wrap:wrap;gap:8px 23px;align-items:center;font-size:14px;padding:14px 0;color:#bbcedd;border-bottom:1px solid var(--line)}.ticker b{color:var(--text)}.ticker small{margin-left:auto}footer{padding:22px 0 28px;font-size:13px}.links{display:flex;flex-wrap:wrap;gap:9px 16px}
+#model,#evidence,#topics{grid-template-columns:minmax(0,1fr) minmax(0,1.18fr)}.modelgrid,.pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.modelgrid>div{background:#0c1928;padding:15px;border-radius:6px}
+.control{margin-top:20px}.control b{color:var(--sea)}input[type=range],audio{width:100%;cursor:pointer}input[type=range]{margin:9px 0 0}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}.chips button{padding:6px 12px}button[aria-pressed=true]{color:var(--sea);border-color:#48baa9;background:#103835}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px;margin:12px 0}td,th{border-bottom:1px solid var(--line);padding:7px 4px;word-break:break-word}th:first-child,td:first-child{text-align:left}th{color:#bccedd}td.sel{background:#164842;color:var(--sea);font-weight:bold}
+.list article,.story article,.sources{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}.list article:first-child{border:none;margin:0;padding:0}
+#search{width:100%;margin-top:14px}.entry{background:none;border:0;border-bottom:1px solid var(--line);width:100%;text-align:left;padding:11px 7px;border-radius:0;font-size:15px}
+#detail{position:sticky;top:12px;height:auto}#detail h2{margin:8px 0 15px}.story article h3{color:var(--sea)}.story p{font-size:16px}#drawer{margin-bottom:15px;border-color:#296061}#drawer .chips{margin-top:0}audio{height:44px;display:block;margin:12px 0}.chapter{background:none;border:0;color:#c6d9e9;font-size:14px;text-align:left;padding:4px 8px}.chapter b{color:var(--sea);font-weight:500;margin-right:7px}
+summary{cursor:pointer;color:var(--sea)}details{margin-top:15px}summary+div{padding-top:12px}#extra{display:none}
+@media(max-width:1100px){.panel,#model,#topics,#evidence{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}.tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.kpis>div:nth-child(3){border:0}.card{padding:20px}.app-shell{padding:0 3%}#detail{position:static}.ticker small{margin:0}#entries{max-height:240px;overflow:auto}.topbar{padding:16px 0}#chart{height:260px}}
+@media(max-width:680px){body{font-size:15px}.app-shell{padding:0 14px}.topbar{gap:14px}.topbar .row{gap:7px}.topbar>.row:last-child{width:100%}.btn{flex:1;padding:9px 4px;font-size:13px;gap:6px}.mark{width:36px;margin:0}h1{font-size:22px}h1 span{padding-left:8px;margin-left:8px}.eyebrow{font-size:10px}
+.kpis{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px 0}.kpis>div{padding:0 12px}.kpis>div:nth-child(even){border:none}.kpis>div:nth-child(3){border-right:1px solid var(--line)}.kpis small,.kpis .note{font-size:12px}.kpis:not(.all)>div:nth-child(n+3){display:none}
+#extra{display:block;align-self:center;background:none;border:none;font-size:13px;color:var(--mid);padding:6px}
+.tabs{margin:0 0 14px;gap:3px}.tabs button{font-size:14px;padding:7px 0;gap:7px}.tabs svg{width:16px}.panel{gap:12px}h2{font-size:18px}.card{padding:16px 13px}.legend{font-size:12px;gap:10px}#chart{height:218px;margin:4px 0}.between{gap:7px}#read{font-size:13px;gap:4px 10px}#read b{font-size:15px}.ticker{gap:7px 13px;font-size:13px}.ticker small{font-size:12px}.modelgrid{gap:7px}.modelgrid>div{padding:9px}.big{font-size:21px}.big em{font-size:12px}.pair{grid-template-columns:minmax(0,1fr)}.chips button{padding:6px 9px;font-size:13px}td,th{font-size:12px;padding:7px 2px}.entry{font-size:14px}.story p{font-size:15px}}
+@media(max-width:680px){
+.topbar{padding:12px 0;gap:10px}.tabs{grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 12px;gap:0}.tabs button{flex-direction:column;gap:4px;font-size:13px;min-height:55px}.kpis{padding:10px 0}#extra{padding:5px 8px}.summary{border:none;background:transparent;padding-top:4px}.summary article{padding:11px 0}
+}
+@media(max-width:345px){.tabs button{font-size:12px}.kpis small{font-size:11px}.btn{font-size:12px}}
+</style>
+<body><div class="app-shell">
+<header class="topbar">
+<div class="row"><svg class="mark" width="49" height="49" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 16V5h11M33 5h11v11M44 32v11H33M15 43H4V32"/><circle cx="24" cy="24" r="13"/><path d="M17 30v-8m7 8V16m7 14V20" stroke-width="4"/></svg><div><div class="eyebrow">3563 &nbsp; / &nbsp; MACHVISION &nbsp; · &nbsp; 2026.12.22</div><h1>牧德科技<span>法說戰情室</span></h1></div></div>
+<div class="row"><button class="primary btn" id="listen" aria-expanded="false" aria-controls="drawer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17v-5a9 9 0 0 1 18 0v5M3 13h4v8H5a2 2 0 0 1-2-2ZM21 13h-4v8h2a2 2 0 0 0 2-2Z"/></svg> 收聽雙人對談</button><a class="btn" href="./brief.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6M9 17h4"/></svg> 三頁 PDF</a></div>
+</header>
+<section id="drawer" class="card" hidden><div class="between"><div class="chips"><button data-track="brief" class="track-btn">精簡版　9分58秒</button><button data-track="deep" class="track-btn">深度版　30分32秒</button></div><small>小晨 × 小宇　台灣華語合成對談</small></div><div id="audioDesc"></div><audio id="player" controls preload="none"></audio>
+<div class="between"><div class="links"><a id="dlTrack" download>下載 MP3</a><a id="trans" target="_blank" rel="noopener">閱讀逐字稿 ↗</a></div><select aria-label="播放速度" id="speed"><option value="0.9">0.9 倍速</option><option value="1" selected>正常速度</option><option value="1.15">1.15 倍速</option><option value="1.25">1.25 倍速</option><option value="1.5">1.5 倍速</option></select></div>
+<div class="row" style="margin-top:12px" id="chapters"></div></section>
+<div class="kpis" id="kpis">
+<div><small>11 月合併營收</small><strong>4.05<em>億元</em></strong><small class="sea note">年增 77.50%</small></div>
+<div><small>前 11 月營收</small><strong>38.13<em>億元</em></strong><small class="sea note">年增 28.67%</small></div>
+<div><small>前三季每股盈餘</small><strong>14.92<em>元</em></strong><small class="note">去年同期 12.07 元</small></div>
+<div><small>前三季毛利率</small><strong>60.18<em>%</em></strong><small class="note">歸母淨利率 31.78%</small></div>
+<div><small>設備交期 · 法說紀要</small><strong class="gold">8<em>個月</em></strong><small class="note">原為 4 至 6 個月</small></div></div>
+<button id="extra" aria-expanded="false" aria-controls="kpis">展開其餘 3 項指標 ⌄</button>
+<main class="primary-surface" data-primary-surface><nav class="tabs" role="tablist" aria-label="研究主題"><button role="tab" id="t0" aria-controls="overview"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-5M13 16V5M18 16V8"/></svg>營運總覽</button><button role="tab" id="t1" aria-controls="model"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h10m4 0h4M8 4h4v6H8zM13 14h4v6h-4z"/></svg>獲利試算</button><button role="tab" id="t2" aria-controls="topics"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6M7 10l2 2 4-4"/></svg>法說查核</button><button role="tab" id="t3" aria-controls="evidence"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3 8-8 11-5-3-8-6-8-11V5zM8 11l3 3 5-6"/></svg>風險與來源</button></nav>
+<section class="panel" id="overview" role="tabpanel" aria-labelledby="t0">
+<div class="card"><div class="between"><h2>每月合併營收 <small>／ 億元</small></h2><div class="legend"><span><i class="old"></i>2025</span><span><i></i>2026</span></div></div>
+<svg id="chart" aria-label="一至十一月營收比較，選擇月份查看數值"></svg>
+<div id="read" aria-live="polite"></div></div>
+<div class="card summary"><div class="between"><h2>交期拉長，營收跟上了嗎？</h2></div>
+<article><h3 class="sea">11 月只比 10 月多 205.3 萬元</h3><p>年增逾七成，但近兩月都在 4 億元附近。距離單月 5 億元，還差約 9,462 萬元。</p></article>
+<article><h3 class="gold">若首季做 15 億，接下來呢？</h3><p>假設 2027 年營收要達 80 億元，後九個月平均得做到 <b>7.22 億元</b>。先看交貨進度，再看回購與收款。</p></article>
+<button class="jump" data-go="model">調整營收與獲利假設 <span>→</span></button></div>
+</section>
+<section class="panel" id="model" role="tabpanel" aria-labelledby="t1" hidden>
+<div class="card"><h2>2027 年營運假設</h2><small>三組練習情境，均非公司財測。</small>
+<div class="chips"><button data-preset="60,12,32">交付延後</button><button data-preset="80,15,35">基準試算</button><button data-preset="100,18,38">加速交貨</button><button id="reset">重設全部</button></div>
+<div id="sliders"></div><div class="chips"><button id="rep">財報股數 6,396.1 萬</button><button id="memo">紀要假設 6,250 萬</button></div>
+<small>財報股數取自 2026 年前三季加權平均，未預設庫藏股執行或其他股本變動。</small>
+</div><div class="card"><h2>全年達標需要多快？</h2><div id="result" aria-live="polite" style="margin-top:14px"></div><details><summary>股數、估值與計算方式</summary><div class="muted">後九月月均＝（全年營收－第一季營收）÷ 9。EPS＝年營收 × 歸母淨利率 ÷ 股數，計算時統一換算成元、股。情境本益比以 12/22 收盤 597 元除以試算 EPS，僅用於比較假設。未估算目標價。</div></details></div></section>
+<section class="panel" id="topics" role="tabpanel" aria-labelledby="t2" hidden>
+<div class="card"><div class="between"><h2>法說查核清單</h2><small id="count" aria-live="polite"></small></div><input id="search" type="search" aria-label="搜尋法說重點" placeholder="搜尋 30 台、ABF、日月光、股數…"><div class="chips" id="filters"></div><div id="entries"></div></div>
+<div class="card story" id="detail" aria-live="polite"></div></section>
+<section class="panel" id="evidence" role="tabpanel" aria-labelledby="t3" hidden>
+<div class="card list"><h2>何時調整原來的看法？</h2>
+<article><h3 class="sea">綠燈　上修交付假設</h3><p>若連續三個月平均營收達試算門檻，且跨產線回購、毛利率與收款同步改善，再上修。若只是單批提前交貨，回到原假設。</p></article>
+<article><h3 class="gold">黃燈　等待驗收與回購</h3><p>只有交期延長、單月跳高或通過認證，先保留原情境。合看 1、2 月，再用首季實績重算剩餘月均。</p></article>
+<article><h3 style="color:#ff9c9c">紅燈　移出遞延的收入</h3><p>若裝機一再延後且逾期款攀升，將跨年度案件移出當年試算。後續完成交付並收回貨款，再重新納入。</p></article>
+<article><h3>下一次追蹤</h3><p>2027 年 1 月底看廠房與人員到位，第一季看交貨，下半年對照高單價產品占比與毛利率。燈號為研究條件，並未替個股評分。</p></article></div>
+<div class="card list"><h2>資料來源與證據分級</h2><article><h3 class="sea">A　公司與官方資料</h3><p>月報用於趨勢，財務比率用季報。前九月月報合計比季報高 192.5 萬元，未臆測差異原因。財報連結採印刷頁碼。</p><div class="links sources"><a target="_blank" rel="noopener" href="https://www.machvision.com.tw/investor/financial/205/69/">公司每月合併營業額 ↗</a><a target="_blank" rel="noopener" href="https://www.machvision.com.tw/esg_investor_template-detail/13/758/">第三季合併財報 ↗</a><a target="_blank" rel="noopener" href="https://www.twse.com.tw/exchangeReport/STOCK_DAY?response=json&date=20261222&stockNo=3563">證交所個股成交 ↗</a><a target="_blank" rel="noopener" href="https://www.twse.com.tw/rwd/zh/afterTrading/MI_INDEX?date=20261222&type=IND&response=json">證交所大盤 ↗</a><a target="_blank" rel="noopener" href="https://www.twse.com.tw/rwd/zh/fund/T86?date=20261222&selectType=ALLBUT0999&response=json">三大法人買賣超 ↗</a><a target="_blank" rel="noopener" href="https://www.cbc.gov.tw/tw/lp-645-1.html">央行收盤匯率 ↗</a><a target="_blank" rel="noopener" href="https://www.machvision.com.tw/investor/investor_home/">公司法說日期 ↗</a><a target="_blank" rel="noopener" href="https://www.machvision.com.tw/esg_investor_template-detail/13/758/#page=6">財報 p.5 ↗</a><a target="_blank" rel="noopener" href="https://www.machvision.com.tw/esg_investor_template-detail/13/758/#page=8">財報 p.7 ↗</a><a target="_blank" rel="noopener" href="https://www.machvision.com.tw/esg_investor_template-detail/13/758/#page=22">財報 p.21 ↗</a><a target="_blank" rel="noopener" href="https://www.machvision.com.tw/esg_investor_template-detail/13/758/#page=24">財報 p.23 ↗</a></div></article>
+<article><h3>B　法說紀要與公開轉載</h3><p>12 月 22 日法說紀要經重新整理。交期、認證與經營目標依紀要轉述，尚待後續公告驗證。</p><div class="links"><a target="_blank" rel="noopener" href="https://m.moneydj.com/f1a.aspx?a=3D057ACB-874C-45A5-82E3-E7066291D7EB">日月光交易公告轉載 ↗</a><a target="_blank" rel="noopener" href="https://finance.whoops.com.tw/earnings-call/mops-3563-2026-12-22">法說時間與場次 ↗</a><a target="_blank" rel="noopener" href="https://tw.finance.yahoo.com/quote/3563/announcement">庫藏股決議 ↗</a></div></article>
+<article><h3 class="gold">C　研究試算及未確認資訊</h3><p>全年 80 億元、單月 5 億元為觀察情境。30 台、單一客戶 20 億元及獨家合作至 2032 年，均未當成確定訂單。</p></article></div></section>
+</main><div class="ticker"><b>12/22 收盤</b><span>牧德　597 元　−1.16%</span><span>加權　38,667.49　−2.16%</span><span>三大法人　−78,520 股</span><span>美元兌台幣　33.120</span><small>法說於收盤後 14:30 舉行</small></div>
+<footer class="between"><span>ChatGPT 整理　·　截至 2026.12.22　·　僅供研究分享，非投資建議。</span><div class="links"><button id="copy">複製 LINE 文案</button><a href="./LINE.txt" download class="btn">下載文案</a></div></footer>
+</div><script>
+const now=[240058, 285091, 338514, 343253, 349020, 355108, 359659, 361158, 372810, 403332, 405385];
+const old=[215365, 271747, 304683, 330858, 331943, 307142, 272791, 266188, 228436, 206216, 228380];
+const line="牧德科技（3563）｜等機台要八個月，營收何時跟上？\n\n① 11 月營收 4.05 億元，年增 77.5%，但只比 10 月多約 205 萬元。前 11 月合計 38.13 億元。先看單月能否跨過 5 億，再看後續幾個月能否維持。\n\n② 高階電路板愈做愈貴，客戶怕做到最後才發現瑕疵，開始在製程中多設檢查站。法說紀要提到交期拉長至 8 個月，接下來要追新廠進度、交貨與收款。光模組原訂單餘額和追加後的總額別算兩次。\n\n③ 假設明年要做 80 億元，第一季若做 15 億，後九個月平均要有 7.22 億。這是試算，公司未給正式財測。自動光學顯微檢測設備 30 台也只是會中提問，還不能列入訂單。\n\n僅供研究分享，非投資建議。";
+const events=[["訂單", "B", "光模組｜20 億元能不能相加？", "紀要稱首批約 20 億元，已出貨約 3 億元，追加後在手訂單又超過 20 億元。", "原批約剩 17 億元，很可能已含在新餘額內。整體訂單、光模組餘額和單一客戶採購範圍不同。", "追蹤新接單、實際交付和取消變更。檢查光模組用 PCB 不等於直接測試 CPO 光引擎。"], ["訂單", "C", "Auto OM｜30 台已下單？", "紀要稱自動光學顯微檢測設備通過集團內部認證，單價逾 2,500 萬元。30 台是會中提問，未獲確認。", "若按每台 2,500 萬元計，10 台為 2.5 億、30 台為 7.5 億、50 台為 12.5 億元。這是設備金額試算。", "等採購台數、分批交貨與認列條件明確，再納入年度推估。"], ["訂單", "B", "日月光｜3.34 億元是哪一季？", "9 月 11 日公告轉載列示，2025/10/09 至 2026/09/11 累計設備交易未稅 3.34297 億元。", "買方累計交易金額無法直接換算牧德某一季的營收，也無從認定全數為單一款 Wafer AOI。", "追查各機型實際交付、回購與其他客戶採用。關係人採購與營收認列分開看。"], ["產品", "B", "ABF 載板｜全檢會多買幾台？", "紀要提到 ABF 載板與半導體設備占比從 2026 年不到 10%，目標在 2027 年達 25% 至 30%。", "高單價產品報廢損失增加，從抽檢轉全檢、增加製程中檢測站可帶動需求。若機台提速，採購台數可能少於預期。", "查分項營收與基期。紀要所稱 8 至 8.5 倍成長未列明精確基數，避免再乘上整體成長率。"], ["訂單", "C", "單一載板客戶｜20 億與 2032 年", "市場提問包括單一客戶訂購 20 億元、獨家合作至 2032 年。紀要未確認這兩件事。", "三年需求預估可協助備料，客戶仍可能調整擴廠，不能等同不可取消的正式採購。", "確認正式合約、訂單金額與交付年度，另留意單一客戶集中風險。"], ["產品", "B", "先進封裝｜哪些站點已認證？", "紀要提到 AMD 相關部分覆晶與晶圓站點、Auto OM 已認證，鍵合部分驗證在推進。", "凸塊製程 30% 至 50%、覆晶逾 50% 屬合作集團特定站點的市占展望，不能外推全球。", "先查相同站點是否回購，再看六面檢與其他封測廠能否複製。"], ["產品", "B", "盲孔檢查｜35 微米到 10 微米", "紀要舉例，高階 PCB 盲孔約 35 微米，IC 載板約 10 至 20 微米。", "解析度提高後仍須兼顧漏檢、誤判和產線速度。紀要的高市占說法限特定規格，缺乏獨立市調佐證。", "觀察連線全檢的導入與回購。國際替代還要比長期資料、客戶操作習慣及維護成本。"], ["產品", "B", "新品計畫｜8 項還是 9 項？", "年度計畫為 8 項新品、3 項改良。跨年時程列 12 月 2 項、首季 6 項、第二季 1 項，加總 9 項。", "跨期範圍或重複項目待釐清。方向涵蓋背鑽孔、樹脂塞孔、填銅凹陷、電測、載板 AOI、光通訊、六面檢與面板級封裝。", "另追線路檢查、晶圓 AOI、載板外觀升級。分開記錄開發、送樣、認證及營收。前段量測屬中長期構想。"], ["產能", "B", "交期 8 個月｜產能何時開出？", "紀要稱交期由 4 至 6 個月拉長至 8 個月，竹科與中國大陸新增廠房預計 2027 年 1 月底前陸續就位。泰國納入布局。", "客戶提早下單也會使排程拉長。進駐與量產之間還要看零件、校正、測試及客戶端安裝。", "交期縮短且交付增加，可能是供給改善。若交貨走弱且客戶延後擴產，檢查 AI 資本支出是否降溫。"], ["產能", "C", "人均產值｜怎麼推到百億元？", "紀要稱人均產值約 810 萬元，2027 年目標為 1,800 至 2,000 萬元。", "假設 450 人對應 81 至 90 億元，500 人為 90 至 100 億元，550 人為 99 至 110 億元。人數與計算期間均待確認。", "這是全公司營收試算，不可再加光模組或載板訂單。追蹤外包成本與人力配置。"], ["財務", "A", "營收對帳｜為何差 192.5 萬？", "前九月月營收加總 30.04671 億元，第三季財報列 30.02746 億元。10 月和 11 月合計 8.08717 億元。", "兩個數列相差 192.5 萬元，原因未明。逐月趨勢沿用月報，毛利率與每股盈餘採季報。", "前 11 月採公司月報累計 38.13388 億元。12 月尚未公布，不把全年數字當成已結算。"], ["財務", "A", "EPS 股數｜44.80 或 43.78 元？", "前三季歸母淨利 9.54127 億元，基本 EPS 14.92 元、稀釋 EPS 14.88 元。財報第 21 頁列示基本加權平均股數 6,396.1 萬股。", "若賺 28 億元，除以紀要假設 6,250 萬股為 44.80 元，除以財報股數為 43.78 元。這兩個結果均為試算。", "12 月庫藏股決議不等於全數執行。新財報公布後檢查實際加權股數與稀釋影響。"], ["財務", "A", "現金流｜先收款，還是先交貨？", "前三季營業現金淨流入 9.17 億元。9 月底合約負債預收貨款 3.51 億元，去年底 0.93 億元。", "截至 9 月底，應收票據、帳款與長期應收款經調整合計 20.67 億元，去年底 15.72 億元。預收款於交付轉入收入，不重複計算。", "逾期 91 至 180 天的應收款升至約 1.01 億元，逾期一年以上則下降。追蹤帳齡、收款與備抵。"], ["財務", "B", "毛利率 65%｜要靠什麼達成？", "2026 年前三季毛利率 60.18%，歸母淨利率 31.78%。紀要提到 2027 下半年至 2028 年朝毛利率 65% 努力，長期淨利率目標 40%。", "假設原產品毛利率 60%，新品毛利率 70% 且占 25%，加權毛利率僅 62.5%。新品實際毛利率未確認。", "查高階設備占比、研發、保固與現場支援成本。70% 毛利率並非公司承諾。"]];
+const chapters={"brief": [[0.0, "單月五億，離全年八十億多遠"], [104.71, "交期變長，先看交貨"], [271.44, "一片板子，為什麼多檢查好幾回"], [371.04, "三十台機器與一張採購公告"], [463.29, "每股差一塊錢，差在哪裡"]], "deep": [[0.0, "一張急單，三本帳"], [240.69, "從一個小孔看懂全檢"], [472.56, "光模組、載板與重複計算"], [711.97, "日月光的採購與認證"], [952.38, "交期八個月，瓶頸在哪裡"], [1199.18, "獲利留得住，現金收得回來嗎"], [1510.67, "用第一季驗算全年"]]};
+function lookup(path){return path}
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s)),fmt=(v,d=2)=>v.toFixed(d),tabs=$$('.tabs button'),panels=$$('.panel')
+function show(i){
+ tabs.forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1;panels[j].hidden=i!==j})
+ if(!i)draw()
+}
+function nav(i){history.replaceState(null,'','#'+panels[i].id);show(i);tabs[i].focus({preventScroll:true})}
+tabs.forEach((b,i)=>{b.onclick=()=>nav(i);b.onkeydown=e=>{if(['ArrowRight','ArrowLeft','Home','End'].includes(e.key)){e.preventDefault();nav(e.key==='Home'?0:e.key==='End'?3:(i+(e.key==='ArrowLeft'?3:1))%4)}}})
+function fromHash(){show(Math.max(0,panels.findIndex(p=>p.id===location.hash.slice(1))))}
+window.onhashchange=fromHash
+$('.jump').onclick=()=>{nav(1);$('.tabs').scrollIntoView({block:'start'})}
+$('#extra').onclick=e=>{let open=$('#kpis').classList.toggle('all');e.target.textContent=open?'收合指標 ⌃':'展開其餘 3 項指標 ⌄';e.target.setAttribute('aria-expanded',open)}
+let chosen=10
+function choose(i){chosen=i
+ $('#read').innerHTML='<b>'+ (i+1)+' 月</b><span>2025　'+fmt(old[i]/1e5)+' 億</span><span class="sea">2026　'+fmt(now[i]/1e5)+' 億</span><b class="sea">年增 '+fmt(100*(now[i]/old[i]-1))+'%</b>'
+ $$('#chart g').forEach((el,j)=>{el.querySelector('.area').setAttribute('fill',j===i?'#1a344a':'transparent');el.setAttribute('aria-pressed',i===j);el.querySelector('.bar').setAttribute('fill',j===i?'#86ffde':'url(#g)')})}
+function draw(){
+ const svg=$('#chart'),w=svg.clientWidth,h=svg.clientHeight;if(!w)return
+ let step=(w-31)/11,u=(h-53)/5,width=Math.min(19,step*.34),y=v=>h-30-v*u
+ let s='<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#4addc7"/><stop offset="1" stop-color="#1d938c"/></linearGradient></defs>'
+ for(let j=0;j<=5;j++){s+='<text x="2" y="'+(y(j)+4)+'" font-size="12" fill="#acc1d2">'+j+'</text><path d="M23 '+y(j)+'H'+w+'" stroke="'+(j===5?'#d8aa5f':'#2d4355')+'" stroke-dasharray="'+(j===5?'5 5':'0')+'"/>'}
+ s+='<text x="'+(w-2)+'" y="14" text-anchor="end" fill="#ffd078" font-size="12">5 億觀察線</text>'
+ now.forEach((v,i)=>{
+ let x=25+step*(i+.5),a=v/1e5,b=old[i]/1e5
+ s+='<g role="button" tabindex="0" aria-label="'+(i+1)+' 月，2025 年 '+fmt(b)+' 億，2026 年 '+fmt(a)+' 億"><rect class="area" x="'+(x-step/2)+'" y="26" width="'+step+'" height="'+(h-26)+'" rx="4" fill="transparent"/>'
+ for(const [z,r,c] of [[b,x-width-1,'#607b96'],[a,x+1,'url(#g)']])s+='<rect class="'+(z===a?'bar':'last')+'" x="'+r+'" y="'+y(z)+'" width="'+width+'" height="'+(z*u)+'" fill="'+c+'" rx="2"/>'
+ s+='<text x="'+x+'" y="'+(h-9)+'" text-anchor="middle" fill="#bccfde" font-size="12">'+(i+1)+(step>34?'月':'')+'</text>'
+ if(step>37||i===10)s+='<text x="'+x+'" y="'+(y(Math.max(a,b))-9)+'" text-anchor="middle" fill="#8ef2dd" font-size="13" font-weight="600">'+fmt(a)+'</text>'
+ s+='</g>'})
+ svg.innerHTML=s;$$('#chart g').forEach((el,i)=>{el.onmouseenter=el.onfocus=el.onclick=()=>choose(i);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(i)}}});choose(chosen)
+}
+window.addEventListener('resize',draw)
+const controls=[['全年營收','億元',40,120,1,80],['第一季營收','億元',6,30,.5,15],['歸母淨利率','%',20,45,.5,35],['加權平均股數','萬股',5500,7200,.1,6396.1]]
+$('#sliders').innerHTML=controls.map(([n,u,min,max,st,v],i)=>'<div class="control"><label for="s'+i+'" class="between">'+n+'<b></b></label><input id="s'+i+'" type="range" min="'+min+'" max="'+max+'" step="'+st+'" value="'+v+'"></div>').join('')
+let sliders=$$('.control input')
+function model(){
+ let values=sliders.map((s,i)=>{s.parentElement.querySelector('b').textContent=(+s.value).toLocaleString('zh-TW')+' '+controls[i][1];return +s.value})
+ let [rev,q,mar,shares]=values,eps=rev*mar*100/shares,month=(rev-q)/9
+ $$('[data-preset]').forEach(b=>b.setAttribute('aria-pressed',values.slice(0,3).join(',')===b.dataset.preset))
+ $('#rep').setAttribute('aria-pressed',shares===6396.1);$('#memo').setAttribute('aria-pressed',shares===6250)
+ let items=[['後九個月月均',month,'億元'],['每股盈餘',eps,'元'],['全年歸母淨利',rev*mar/100,'億元'],['情境本益比',597/eps,'倍']]
+ let out='<div class="modelgrid">'+items.map(([n,v,u])=>'<div><small>'+n+'</small><strong class="big sea">'+fmt(v)+'<em>'+u+'</em></strong></div>').join('')+'</div>'
+ out+='<p style="margin:15px 0">後九個月平均需比 11 月'+(month>4.05385?'高 ':'低 ')+fmt(Math.abs(month/4.05385-1)*100,1)+'%。若淨利率下滑 3 個百分點，EPS 將減少 <b class="gold">'+fmt(rev*300/shares)+' 元</b>。</p><h3>每股盈餘敏感度 <small>／ 元</small></h3>'
+ let rates=[mar-3,mar,mar+3]
+ out+='<table><thead><tr><th>年營收</th>'+rates.map(r=>'<th>'+r+'%</th>').join('')+'</tr></thead><tbody>'
+ for(let a of [rev-10,rev,rev+10])out+='<tr><td>'+a+' 億</td>'+rates.map(r=>'<td class="'+(r===mar&&a===rev?'sel':'')+'">'+fmt(a*r*100/shares)+'</td>').join('')+'</tr>'
+ $('#result').innerHTML=out+'</tbody></table><small>相同獲利採紀要股數為 '+fmt(rev*mar*100/6250)+' 元，採財報歷史股數為 '+fmt(rev*mar*100/6396.1)+' 元。</small>'
+}
+sliders.forEach(s=>s.oninput=model)
+function preset(v){v.forEach((x,i)=>sliders[i].value=x);model()}
+$$('[data-preset]').forEach(b=>b.onclick=()=>preset(b.dataset.preset.split(',')))
+$('#reset').onclick=()=>preset(controls.map(c=>c[5]))
+$('#rep').onclick=()=>{sliders[3].value=6396.1;model()};$('#memo').onclick=()=>{sliders[3].value=6250;model()}
+let filter='全部'
+const labels=['全部','訂單','產品','產能','財務']
+function detail(i){
+ let [cat,level,name,...notes]=events[i]
+ $('#detail').innerHTML='<div class="eyebrow sea">'+cat+'　['+level+'] '+({A:'官方實績',B:'紀要或轉載',C:'情境或未確認'})[level]+'</div><h2>'+name+'</h2>'+notes.map((s,i)=>'<article><h3>'+['原始資訊','怎麼解讀','下一步查什麼'][i]+'</h3><p>'+s+'</p></article>').join('')+'<button class="jump" style="margin-top:22px">查閱資料來源 →</button>'
+ $('#detail button').onclick=()=>{nav(3);$('.tabs').scrollIntoView()}
+ $$('.entry').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i))
+}
+function simple(s){return s.toLowerCase().replace(/\s/g,'')}
+function search(){
+ let hits=events.map((v,i)=>i).filter(i=>(filter==='全部'||events[i][0]===filter)&&simple('3563牧德科技'+events[i].join('')).includes(simple($('#search').value)))
+ $('#count').textContent=hits.length+' / '+events.length+' 項'
+ $$('#filters button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===filter))
+ $('#entries').innerHTML=hits.map(i=>'<button class="entry" data-i="'+i+'">['+events[i][1]+']　'+events[i][2]+'</button>').join('');$('#entries').scrollTop=0
+ $$('.entry').forEach(b=>b.onclick=()=>{detail(+b.dataset.i);if(innerWidth<=1100)$('#detail').scrollIntoView({block:'nearest'})})
+ if(hits.length)detail(hits[0]);else{$('#detail').innerHTML='<h2>找不到符合的項目</h2><button>清除搜尋與分類</button>';$('#detail button').onclick=()=>{$('#search').value='';filter='全部';search()}}
+}
+$('#filters').innerHTML=labels.map(s=>'<button>'+s+'</button>').join('')
+$$('#filters button').forEach(b=>b.onclick=()=>{filter=b.textContent;search()});$('#search').oninput=search
+const player=$('#player'),media={brief:'./podcast-brief.mp3',deep:'./podcast-deep.mp3'},saved={brief:0,deep:0}
+let active='',started=false
+function play(){player.play().catch(()=>{$('#audioDesc').textContent='請按播放器的播放鍵，或下載音檔收聽。'})}
+function track(k){
+ if(k===active)return
+ const resume=!player.paused;if(active)saved[active]=player.currentTime
+ active=k;player.pause()
+ $$('.track-btn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.track===k))
+ $('#audioDesc').textContent=k==='brief'?'從單月 5 億元談到全年 80 億元的門檻。':'七章拆解檢測原理、訂單、交期、收款與每股盈餘。'
+ let fallback=false
+ player.onerror=()=>{if(!fallback){fallback=true;player.src='./每日投資科技筆記_2026-12-22_牧德科技_'+(k==='brief'?'精簡精華版':'完整深度版')+'.mp3';$('#dlTrack').href=player.src}else $('#audioDesc').textContent='音檔無法載入，請確認檔案位置，或先閱讀逐字稿。'}
+ $('#dlTrack').href=player.src=lookup(media[k]);$('#trans').href=lookup(location.protocol==='file:'?'./podcast-'+k+'_逐字稿.txt':'./'+k+'.txt')
+ player.playbackRate=+$('#speed').value
+ if(saved[k])player.currentTime=saved[k]
+ $('#chapters').innerHTML=chapters[k].map(([t,n])=>'<button class="chapter" data-at="'+t+'"><b>'+String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0')+'</b>'+n+'</button>').join('')
+ $$('.chapter').forEach(b=>b.onclick=()=>{player.currentTime=+b.dataset.at;play()})
+ if(resume)play()
+}
+$('#speed').onchange=e=>{player.defaultPlaybackRate=player.playbackRate=+e.target.value}
+$('#listen').onclick=()=>{let open=$('#drawer').hidden;$('#drawer').hidden=!open;$('#listen').setAttribute('aria-expanded',open);if(open&&!started){track('brief');started=true}}
+$$('.track-btn').forEach(b=>b.onclick=()=>track(b.dataset.track))
+$('#copy').onclick=async e=>{let b=e.currentTarget;try{await navigator.clipboard.writeText(line);b.textContent='已複製文案'}catch{window.prompt('請複製這段文字',line)}setTimeout(()=>b.textContent='複製 LINE 文案',2300)}
+model();search();fromHash()
+if(location.hash)requestAnimationFrame(()=>$('.tabs').scrollIntoView({block:'start'}))
+
+</script></body></html>
